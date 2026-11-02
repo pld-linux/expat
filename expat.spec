@@ -10,17 +10,13 @@ Summary(pt_BR.UTF-8):	Biblioteca XML expat
 Summary(ru.UTF-8):	Переносимая библиотека разбора XML (expat)
 Summary(uk.UTF-8):	Переносима бібліотека розбору XML (expat)
 Name:		expat
-Version:	2.9.0
-Release:	2
+Version:	2.10.0
+Release:	1
 Epoch:		1
 License:	MIT
 Group:		Applications/Publishing/XML
 Source0:	https://downloads.sourceforge.net/expat/%{name}-%{version}.tar.xz
-# Source0-md5:	fa5ea2bb996c624133368a87206d72af
-Patch0:		CVE-2026-113351.patch
-Patch1:		CVE-2026-117610.patch
-Patch2:		CVE-2026-118370.patch
-Patch3:		CVE-2026-115506.patch
+# Source0-md5:	8acc7a0749ef59fd17e6b19494cf0bc8
 URL:		http://www.libexpat.org/
 BuildRequires:	autoconf >= 2.69
 BuildRequires:	automake >= 1:1.13
@@ -139,10 +135,6 @@ Programy narzędziowe do biblioteki Expat:
 
 %prep
 %setup -q
-%patch -P0 -p2
-%patch -P1 -p2
-%patch -P2 -p2
-%patch -P3 -p2
 
 %build
 %{__libtoolize}
