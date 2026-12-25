@@ -185,12 +185,12 @@ rm -rf $RPM_BUILD_ROOT
 %defattr(644,root,root,755)
 %doc AUTHORS COPYING Changes README.md
 %{_libdir}/libexpat.so.*.*.*
-%attr(755,root,root) %ghost %{_libdir}/libexpat.so.1
+%ghost %{_libdir}/libexpat.so.1
 
 %files devel
 %defattr(644,root,root,755)
 %doc doc/{ok.min.css,reference.html,style.css}
-%attr(755,root,root) %{_libdir}/libexpat.so
+%{_libdir}/libexpat.so
 %{_libdir}/libexpat.la
 %{_includedir}/expat*.h
 %{_pkgconfigdir}/expat.pc
