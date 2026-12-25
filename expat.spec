@@ -11,12 +11,16 @@ Summary(ru.UTF-8):	Переносимая библиотека разбора XM
 Summary(uk.UTF-8):	Переносима бібліотека розбору XML (expat)
 Name:		expat
 Version:	2.11.0
-Release:	1
+Release:	2
 Epoch:		1
 License:	MIT
 Group:		Applications/Publishing/XML
 Source0:	https://downloads.sourceforge.net/expat/%{name}-%{version}.tar.xz
 # Source0-md5:	90d463c3335cb0450fd31a8ecad50d1c
+Patch0:		CVE-2026-137992.patch
+Patch1:		CVE-2026-141595.patch
+Patch2:		CVE-2026-141596.patch
+Patch3:		CVE-2026-154165.patch
 URL:		http://www.libexpat.org/
 BuildRequires:	autoconf >= 2.69
 BuildRequires:	automake >= 1:1.13
@@ -135,6 +139,10 @@ Programy narzędziowe do biblioteki Expat:
 
 %prep
 %setup -q
+%patch -P0 -p2
+%patch -P1 -p2
+%patch -P2 -p2
+%patch -P3 -p2
 
 %build
 %{__libtoolize}
@@ -176,7 +184,7 @@ rm -rf $RPM_BUILD_ROOT
 %files
 %defattr(644,root,root,755)
 %doc AUTHORS COPYING Changes README.md
-%attr(755,root,root) %{_libdir}/libexpat.so.*.*.*
+%{_libdir}/libexpat.so.*.*.*
 %attr(755,root,root) %ghost %{_libdir}/libexpat.so.1
 
 %files devel
